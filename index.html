@@ -7,101 +7,172 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Allenamenti">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#111418">
+<meta name="theme-color" content="#0a0a0c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Allenamenti</title>
 <style>
+@font-face{font-family:"BSD";font-weight:200;src:url(bsd-200.woff2) format("woff2")}
+@font-face{font-family:"BSD";font-weight:700;src:url(bsd-700.woff2) format("woff2")}
+@font-face{font-family:"BSD";font-weight:800;src:url(bsd-800.woff2) format("woff2")}
+:root{--r:#ff2f2f;--b:#006fdb;--bg:#0a0a0c;--c:#15161a;--l:#272a31;--t:#f4f5f7;--m:#8d939e}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:#111418;color:#f2f4f7;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
-body{padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 84px)}
-header{padding:18px 18px 6px}
-h1{font-size:22px;margin:0 0 2px}
-.sub{font-size:13px;color:#8d96a3}
-.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);background:#171b21;border-top:1px solid #262c35}
-.tabs button{flex:1;padding:14px 0;border:0;border-radius:12px;background:#222831;color:#c6ccd6;font-size:16px;font-weight:600}
-.tabs button.on{background:#f5a524;color:#111418}
-.card{margin:12px 14px;padding:14px;background:#1a1f26;border:1px solid #262c35;border-radius:16px}
+html,body{margin:0;background:var(--bg);color:var(--t);font-family:"BSD","Arial Narrow",Impact,sans-serif;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+body{padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 92px)}
+header{position:relative;padding:20px 18px 16px;background:linear-gradient(115deg,#0a0a0c 55%,#2a0508 100%);border-bottom:3px solid var(--r)}
+header:after{content:"";position:absolute;right:0;top:0;bottom:0;width:90px;background:repeating-linear-gradient(115deg,transparent 0 10px,rgba(255,47,47,.18) 10px 14px)}
+h1{margin:0;font-weight:200;font-size:64px;line-height:.9;letter-spacing:.12em}
+h1 b{font-weight:800;color:var(--r)}
+.sub{margin-top:8px;font-size:17px;color:var(--m);letter-spacing:.16em}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:10px 10px calc(env(safe-area-inset-bottom) + 10px);background:#0d0d10;border-top:2px solid var(--r);z-index:5}
+.tabs button{flex:1;padding:12px 0 10px;border:0;background:var(--l);color:#c3c7cf;font:800 24px/1 "BSD",sans-serif;letter-spacing:.12em;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.tabs button.on{background:var(--r);color:#fff}
+.card{position:relative;margin:12px 14px;padding:14px 14px 14px 18px;background:var(--c);border:1px solid var(--l);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--b)}
+.card.ok:before{background:var(--r)}
+.card.ok{opacity:.55}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.nome{font-size:18px;font-weight:700;line-height:1.25}
-.kg{font-size:20px;font-weight:800;color:#f5a524;white-space:nowrap}
-.info{margin-top:4px;font-size:14px;color:#aab2be}
+.nome{font-size:27px;font-weight:800;line-height:1;letter-spacing:.05em}
+.kg{font-size:30px;font-weight:800;color:var(--r);white-space:nowrap;line-height:1}
+.info{margin-top:6px;font-size:18px;color:var(--m);letter-spacing:.1em}
 .serie{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.serie button{width:52px;height:52px;border-radius:14px;border:2px solid #38414e;background:transparent;color:#c6ccd6;font-size:18px;font-weight:700}
-.serie button.fatta{background:#2ecc71;border-color:#2ecc71;color:#0d1a12}
-.card.ok{opacity:.6}
-.azioni{display:flex;gap:10px;margin:14px}
-.azioni button{flex:1;padding:12px;border-radius:12px;border:1px solid #38414e;background:#1a1f26;color:#e5e8ee;font-size:15px}
-#timer{position:fixed;right:14px;top:calc(env(safe-area-inset-top) + 12px);padding:8px 14px;border-radius:20px;background:#f5a524;color:#111418;font-weight:800;font-size:18px;display:none}
-.t{margin-top:10px}
-.t button{padding:8px 12px;border-radius:10px;border:1px solid #38414e;background:transparent;color:#aab2be;font-size:14px}
+.serie button{width:56px;height:56px;border:2px solid #3a3f49;border-radius:0;background:transparent;color:#cfd3da;font:800 28px/1 "BSD",sans-serif;transform:skewX(-10deg)}
+.serie button span{display:inline-block;transform:skewX(10deg)}
+.serie button.fatta{background:var(--r);border-color:var(--r);color:#fff}
+.wide{display:block;width:calc(100% - 28px);margin:14px;padding:16px 0 13px;border:2px solid var(--r);background:transparent;color:#fff;font:800 26px/1 "BSD",sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.wide.pieno{background:var(--r)}
+.wide.grigio{border-color:#3a3f49;color:#c3c7cf;font-size:20px;padding:12px 0 10px}
+.pan{margin:0 14px 10px;padding:14px;background:var(--c);border:1px solid var(--l)}
+.pan h2{margin:0 0 10px;font-size:26px;font-weight:800;letter-spacing:.1em}
+.pan h2 i{font-style:normal;color:var(--r)}
+.pan p{margin:8px 0 0;font-size:15px;color:var(--m);letter-spacing:.06em;line-height:1.2}
+.leg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.leg button{display:flex;align-items:center;gap:6px;padding:7px 10px 5px;border:1px solid #3a3f49;background:transparent;color:#e3e5ea;font:700 17px/1 "BSD",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.leg button.off{opacity:.3}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:50%}
+svg text{font-family:"BSD","Arial Narrow",sans-serif;font-weight:700;letter-spacing:.04em}
+.comp{display:flex;flex-direction:column;gap:10px;align-items:center}
+.comp ul{list-style:none;margin:0;padding:0;width:100%}
+.comp li{display:flex;align-items:center;gap:8px;font-size:19px;padding:3px 0}
+.comp li i{width:12px;height:12px;display:inline-block}
+.comp li span{margin-left:auto;color:var(--m)}
+#timer{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 10px);padding:8px 16px 6px;background:var(--r);color:#fff;font:800 34px/1 "BSD",sans-serif;letter-spacing:.1em;display:none;z-index:9;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+#agg{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 8px);padding:12px;background:var(--b);color:#fff;font:800 22px/1 "BSD",sans-serif;text-align:center;letter-spacing:.1em;display:none;z-index:10;border:0;width:calc(100% - 24px)}
 </style>
 </head>
 <body>
 <div id="timer"></div>
-<header><h1>Scheda 2</h1><div class="sub" id="sub"></div></header>
+<button id="agg">Aggiornamento pronto: tocca per ricaricare</button>
+<header><h1>SCHEDA <b>2</b></h1><div class="sub" id="sub"></div></header>
 <main id="main"></main>
 <nav class="tabs" id="tabs"></nav>
 <script>
-var SCHEDA = [
- {titolo:"Giorno 1", sub:"Spalle · tricipiti · petto", es:[
-  {n:"Lento avanti manubri", s:4, r:"8-10", kg:"19 kg ×2", rec:150},
-  {n:"Alzate laterali", s:4, r:"12-15", kg:"12,5 kg ×2", rec:75},
-  {n:"Panca piana manubri", s:3, r:"8-10", kg:"27,5 kg ×2", rec:120},
-  {n:"French press EZ", s:4, r:"10", kg:"30 kg", rec:90},
-  {n:"Push down", s:3, r:"12", kg:"25 kg", rec:75}
- ]},
- {titolo:"Giorno 2", sub:"Bicipiti · spalle post. · schiena · femorali", es:[
-  {n:"Curl EZ", s:4, r:"8-10", kg:"35 kg", rec:90},
-  {n:"Curl panca inclinata", s:3, r:"10-12", kg:"15 kg ×2", rec:75},
-  {n:"Alzate laterali", s:3, r:"15", kg:"12,5 kg ×2", rec:60},
-  {n:"Face pull", s:3, r:"15", kg:"10 kg", rec:60},
-  {n:"Rematore bilanciere", s:3, r:"10", kg:"45 kg", rec:120},
-  {n:"Stacchi rumeni", s:3, r:"10", kg:"20 kg", rec:120}
- ]},
- {titolo:"Giorno 3", sub:"Gambe · spalle · braccia", es:[
-  {n:"Squat", s:4, r:"10-12", kg:"50 kg", rec:150},
-  {n:"Affondi statici", s:3, r:"12", kg:"10 kg ×2", rec:90},
-  {n:"Arnold press", s:4, r:"10", kg:"10 kg ×2", rec:120},
-  {n:"Alzate inverse", s:3, r:"12-15", kg:"9 kg ×2", rec:60},
-  {n:"Dip alle parallele", s:3, r:"MAX", kg:"corpo libero", rec:90},
-  {n:"Hammer curl", s:3, r:"10", kg:"15 kg ×2", rec:75}
- ]}
+/* ===== DATI (si aggiornano dalle foto della lavagna) ===== */
+var ETICHETTE=["S 2/3","S 3/4","S 5/6","S 7","S 8","11 DIC"];  /* storico Scheda 1 + punto attuale */
+var STORICO={ /* kg per mano/totale, come da Excel; null = non registrato */
+ alzate:[9,9,11,12,12], french:[30,30,35,35,35], pushdown:[25,20,30,25,25],
+ curlez:[35,35,30,null,30], curlpanca:[15,15,13,null,15], facepull:[10,10,15,15,15],
+ rematore:[45,55,20,null,20], affondi:[10,11,11,null,11], arnold:[9,9,13,null,9],
+ inverse:[9,9,9,null,9], hammer:[15,15,15,null,15]
+};
+var GRUPPI={ps:["Spalle · presse","#ff2f2f"],sl:["Spalle · laterali","#ff6a5c"],sp:["Spalle · posteriori","#b3001b"],
+ bi:["Bicipiti","#006fdb"],tr:["Tricipiti","#4aa3ff"],pe:["Petto","#e8e9ec"],sc:["Schiena","#9aa0aa"],ga:["Gambe","#5b6270"]};
+var SCHEDA=[
+ {titolo:"Giorno 1",sub:"Spalle · tricipiti · petto",es:[
+  {n:"Lento avanti manubri",s:4,r:"8-10",kg:"19 kg ×2",v:19,g:"ps",rec:150},
+  {n:"Alzate laterali",s:4,r:"12-15",kg:"12,5 kg ×2",v:12.5,g:"sl",k:"alzate",rec:75},
+  {n:"Panca piana manubri",s:3,r:"8-10",kg:"27,5 kg ×2",v:27.5,g:"pe",rec:120},
+  {n:"French press EZ",s:4,r:"10",kg:"30 kg",v:30,g:"tr",k:"french",rec:90},
+  {n:"Push down",s:3,r:"12",kg:"25 kg",v:25,g:"tr",k:"pushdown",rec:75}]},
+ {titolo:"Giorno 2",sub:"Bicipiti · spalle post. · schiena · femorali",es:[
+  {n:"Curl EZ",s:4,r:"8-10",kg:"35 kg",v:35,g:"bi",k:"curlez",rec:90},
+  {n:"Curl panca inclinata",s:3,r:"10-12",kg:"15 kg ×2",v:15,g:"bi",k:"curlpanca",rec:75},
+  {n:"Alzate laterali",s:3,r:"15",kg:"12,5 kg ×2",v:12.5,g:"sl",k:"alzate",rec:60},
+  {n:"Face pull",s:3,r:"15",kg:"10 kg",v:10,g:"sp",k:"facepull",rec:60},
+  {n:"Rematore bilanciere",s:3,r:"10",kg:"45 kg",v:45,g:"sc",k:"rematore",rec:120},
+  {n:"Stacchi rumeni",s:3,r:"10",kg:"20 kg",v:20,g:"ga",rec:120}]},
+ {titolo:"Giorno 3",sub:"Gambe · spalle · braccia",es:[
+  {n:"Squat",s:4,r:"10-12",kg:"50 kg",v:50,g:"ga",rec:150},
+  {n:"Affondi statici",s:3,r:"12",kg:"10 kg ×2",v:10,g:"ga",k:"affondi",rec:90},
+  {n:"Arnold press",s:4,r:"10",kg:"10 kg ×2",v:10,g:"ps",k:"arnold",rec:120},
+  {n:"Alzate inverse",s:3,r:"12-15",kg:"9 kg ×2",v:9,g:"sp",k:"inverse",rec:60},
+  {n:"Dip alle parallele",s:3,r:"MAX",kg:"corpo libero",g:"tr",rec:90},
+  {n:"Hammer curl",s:3,r:"10",kg:"15 kg ×2",v:15,g:"bi",k:"hammer",rec:75}]}
 ];
-var KEY="allenamenti-spunte", stato={}, giorno=0, tId=null;
+var COL=["#ff2f2f","#4aa3ff","#f4f5f7","#ffb020","#2ee6c8","#c77dff"];
+/* ===== STATO ===== */
+var KEY="allenamenti-spunte",stato={},giorno=0,tId=null,aperti={},spenti={};
 try{stato=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){stato={}}
 try{giorno=parseInt(localStorage.getItem("allenamenti-giorno")||"0",10)||0}catch(e){}
 function salva(){try{localStorage.setItem(KEY,JSON.stringify(stato))}catch(e){}}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function fmt(s){return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
-function timer(sec){
-  var d=document.getElementById("timer");clearInterval(tId);var f=sec;
-  d.style.display="block";d.textContent=fmt(f);
-  tId=setInterval(function(){f--;if(f<=0){clearInterval(tId);d.textContent="Via!";setTimeout(function(){d.style.display="none"},3000)}else d.textContent=fmt(f)},1000);
-}
+var NS="http://www.w3.org/2000/svg";
+function sv(t,a,x){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e}
+function timer(sec){var d=document.getElementById("timer");clearInterval(tId);var f=sec;d.style.display="block";d.textContent=fmt(f);
+ tId=setInterval(function(){f--;if(f<=0){clearInterval(tId);d.textContent="VIA!";setTimeout(function(){d.style.display="none"},3000)}else d.textContent=fmt(f)},1000)}
+/* ===== GRAFICO CARICHI ===== */
+function serieGiorno(g){var out=[];SCHEDA[g].es.forEach(function(e){if(e.v==null)return;
+ var h=e.k&&STORICO[e.k]?STORICO[e.k].slice():[null,null,null,null,null];h.push(e.v);out.push({n:e.n,p:h})});return out}
+function graficoCarichi(g){
+ var ser=serieGiorno(g),W=340,H=240,L=34,R=14,T=14,B=30,n=ETICHETTE.length,max=0;
+ ser.forEach(function(s,i){s.c=COL[i%COL.length];s.p.forEach(function(v){if(v!=null&&v>max)max=v})});
+ var top=Math.ceil(max/10)*10||10,svg=sv("svg",{viewBox:"0 0 "+W+" "+H,width:"100%"});
+ function X(i){return L+i*(W-L-R)/(n-1)}function Y(v){return T+(H-T-B)*(1-v/top)}
+ for(var t=0;t<=4;t++){var v=top*t/4;svg.appendChild(sv("line",{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:"#272a31","stroke-width":1}));
+  svg.appendChild(sv("text",{x:L-6,y:Y(v)+4,"text-anchor":"end",fill:"#8d939e","font-size":12},Math.round(v)))}
+ ETICHETTE.forEach(function(l,i){svg.appendChild(sv("text",{x:X(i),y:H-10,"text-anchor":"middle",fill:i===n-1?"#ff2f2f":"#8d939e","font-size":12},l))});
+ svg.appendChild(sv("line",{x1:(X(n-2)+X(n-1))/2,x2:(X(n-2)+X(n-1))/2,y1:T,y2:H-B,stroke:"#ff2f2f","stroke-dasharray":"3 4","stroke-width":1}));
+ ser.forEach(function(s,si){if(spenti[g+"-"+si])return;var pts=[],last=null;
+  s.p.forEach(function(v,i){if(v==null)return;pts.push([X(i),Y(v),v,i])});
+  if(pts.length>1)svg.appendChild(sv("polyline",{points:pts.map(function(q){return q[0]+","+q[1]}).join(" "),fill:"none",stroke:s.c,"stroke-width":3,"stroke-linejoin":"round"}));
+  pts.forEach(function(q){svg.appendChild(sv("circle",{cx:q[0],cy:q[1],r:q[3]===n-1?5:3.5,fill:s.c}))})});
+ return svg}
+function legenda(g,ridisegna){var d=el("div","leg");serieGiorno(g).forEach(function(s,i){
+ var b=el("button",spenti[g+"-"+i]?"off":"");var p=el("i");p.style.background=COL[i%COL.length];b.appendChild(p);b.appendChild(document.createTextNode(s.n));
+ b.onclick=function(){spenti[g+"-"+i]=!spenti[g+"-"+i];ridisegna()};d.appendChild(b)});return d}
+/* ===== COMPOSIZIONE ===== */
+function composizione(){var t={},tot=0;SCHEDA.forEach(function(d){d.es.forEach(function(e){t[e.g]=(t[e.g]||0)+e.s;tot+=e.s})});
+ var wrap=el("div","comp"),svg=sv("svg",{viewBox:"0 0 120 120",width:170,height:170}),R=46,C=2*Math.PI*R,off=0;
+ Object.keys(GRUPPI).forEach(function(k){if(!t[k])return;var len=C*t[k]/tot;
+  var c=sv("circle",{cx:60,cy:60,r:R,fill:"none",stroke:GRUPPI[k][1],"stroke-width":20,"stroke-dasharray":len+" "+(C-len),"stroke-dashoffset":-off,transform:"rotate(-90 60 60)"});svg.appendChild(c);off+=len});
+ svg.appendChild(sv("text",{x:60,y:64,"text-anchor":"middle",fill:"#fff","font-size":26,"font-weight":800},tot));
+ svg.appendChild(sv("text",{x:60,y:80,"text-anchor":"middle",fill:"#8d939e","font-size":10},"SERIE / SETT."));
+ wrap.appendChild(svg);var ul=el("ul");
+ Object.keys(GRUPPI).sort(function(a,b){return(t[b]||0)-(t[a]||0)}).forEach(function(k){if(!t[k])return;var li=el("li");var i=el("i");i.style.background=GRUPPI[k][1];li.appendChild(i);
+  li.appendChild(document.createTextNode(GRUPPI[k][0]));li.appendChild(el("span","",t[k]+" · "+Math.round(100*t[k]/tot)+"%"));ul.appendChild(li)});
+ wrap.appendChild(ul);return wrap}
+/* ===== DISEGNO ===== */
 function disegna(){
-  var g=SCHEDA[giorno], m=document.getElementById("main");m.innerHTML="";
-  document.getElementById("sub").textContent=g.titolo+" · "+g.sub;
-  g.es.forEach(function(e,i){
-    var k=giorno+"-"+i, fatte=stato[k]||0;
-    var c=el("div","card"+(fatte>=e.s?" ok":""));
-    var top=el("div","top");top.appendChild(el("div","nome",e.n));top.appendChild(el("div","kg",e.kg));c.appendChild(top);
-    c.appendChild(el("div","info",e.s+" serie × "+e.r+" rip · recupero "+fmt(e.rec)));
-    var sr=el("div","serie");
-    for(var j=1;j<=e.s;j++){(function(j){
-      var b=el("button",j<=fatte?"fatta":"",j);
-      b.onclick=function(){stato[k]=(stato[k]===j)?j-1:j;salva();if(stato[k]===j)timer(e.rec);disegna()};
-      sr.appendChild(b)})(j)}
-    c.appendChild(sr);m.appendChild(c);
-  });
-  var a=el("div","azioni"),r=el("button","","Azzera spunte di questo giorno");
-  r.onclick=function(){g.es.forEach(function(e,i){delete stato[giorno+"-"+i]});salva();disegna()};
-  a.appendChild(r);m.appendChild(a);
-  var tb=document.getElementById("tabs");tb.innerHTML="";
-  SCHEDA.forEach(function(x,i){var b=el("button",i===giorno?"on":"",x.titolo);b.onclick=function(){giorno=i;try{localStorage.setItem("allenamenti-giorno",i)}catch(e){}window.scrollTo(0,0);disegna()};tb.appendChild(b)});
+ var g=SCHEDA[giorno],m=document.getElementById("main");m.innerHTML="";
+ document.getElementById("sub").textContent=g.titolo+" · "+g.sub;
+ g.es.forEach(function(e,i){var k=giorno+"-"+i,fatte=stato[k]||0;
+  var c=el("div","card"+(fatte>=e.s?" ok":""));var top=el("div","top");top.appendChild(el("div","nome",e.n));top.appendChild(el("div","kg",e.kg));c.appendChild(top);
+  c.appendChild(el("div","info",e.s+" serie × "+e.r+" rip · rec "+fmt(e.rec)));
+  var sr=el("div","serie");for(var j=1;j<=e.s;j++){(function(j){var b=el("button",j<=fatte?"fatta":"");b.appendChild(el("span","",j));
+   b.onclick=function(){stato[k]=(stato[k]===j)?j-1:j;salva();if(stato[k]===j)timer(e.rec);disegna()};sr.appendChild(b)})(j)}
+  c.appendChild(sr);m.appendChild(c)});
+ var r=el("button","wide grigio","Azzera spunte di questo giorno");
+ r.onclick=function(){g.es.forEach(function(e,i){delete stato[giorno+"-"+i]});salva();disegna()};m.appendChild(r);
+ var rb=el("button","wide"+(aperti[giorno]?" pieno":""),"Recap grafico · carichi");
+ rb.onclick=function(){aperti[giorno]=!aperti[giorno];disegna();if(aperti[giorno])rb.scrollIntoView({block:"start"})};m.appendChild(rb);
+ if(aperti[giorno]){
+  var p=el("div","pan"),h=el("h2");h.innerHTML="Carichi · <i>"+g.titolo+"</i>";p.appendChild(h);
+  var box=el("div");p.appendChild(box);
+  var rid=function(){box.innerHTML="";box.appendChild(graficoCarichi(giorno));box.appendChild(legenda(giorno,rid))};rid();
+  p.appendChild(el("p","","Kg per mano o totali, come scritti sulla lavagna. Da S 2/3 a S 8 = storico Scheda 1; 11 dic = carichi attuali Scheda 2. Esercizi nuovi: un solo punto."));
+  m.appendChild(p);
+  var q=el("div","pan"),h2=el("h2");h2.innerHTML="Composizione · <i>tutta la scheda</i>";q.appendChild(h2);q.appendChild(composizione());
+  q.appendChild(el("p","","Serie settimanali per gruppo muscolare, sui 3 giorni insieme."));m.appendChild(q)}
+ var tb=document.getElementById("tabs");tb.innerHTML="";
+ SCHEDA.forEach(function(x,i){var b=el("button",i===giorno?"on":"",x.titolo.replace("Giorno ","G"));
+  b.onclick=function(){giorno=i;try{localStorage.setItem("allenamenti-giorno",i)}catch(e){}window.scrollTo(0,0);disegna()};tb.appendChild(b)});
 }
 disegna();
-if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+if("serviceWorker" in navigator){
+ window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+ navigator.serviceWorker.addEventListener("message",function(e){if(e.data==="aggiornato"){var a=document.getElementById("agg");a.style.display="block";a.onclick=function(){location.reload()}}});
+}
 </script>
 </body>
 </html>
