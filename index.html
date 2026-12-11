@@ -21,9 +21,19 @@ html,body{margin:0;background:var(--bg);color:var(--t);font-family:"BSD","Arial 
 body{padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 92px)}
 header{position:relative;overflow:hidden;padding:20px 18px 16px;background:linear-gradient(115deg,#07050d 50%,#24095a 100%);border-bottom:3px solid var(--r)}
 header:after{content:"";position:absolute;right:0;top:0;bottom:0;width:90px;background:repeating-linear-gradient(115deg,transparent 0 10px,rgba(139,61,255,.28) 10px 14px)}
+h1,.sub{position:relative;z-index:1}
 h1{margin:0;font-weight:200;font-size:64px;line-height:.9;letter-spacing:.12em}
-h1 b{font-weight:800;color:#a066ff;text-shadow:0 0 18px rgba(139,61,255,.9)}
-header:before{content:"呪";position:absolute;right:12px;top:-14px;font:900 120px/1 serif;color:rgba(160,102,255,.16);pointer-events:none}
+h1 b{font-weight:800;color:#a066ff;text-shadow:0 0 18px rgba(139,61,255,.9);animation:pulso 3.2s ease-in-out infinite}
+header:before{content:"";position:absolute;left:-60px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(139,61,255,.5),transparent 65%);animation:orb 9s ease-in-out infinite alternate;pointer-events:none}
+@keyframes orb{from{transform:translate(0,0) scale(1)}to{transform:translate(190px,40px) scale(1.25)}}
+@keyframes pulso{0%,100%{text-shadow:0 0 10px rgba(139,61,255,.55)}50%{text-shadow:0 0 28px rgba(176,128,255,1)}}
+@keyframes lampo{0%,100%{box-shadow:0 0 6px rgba(139,61,255,.55)}50%{box-shadow:0 0 18px rgba(176,128,255,.95)}}
+@keyframes bordo{0%,100%{opacity:.55}50%{opacity:1}}
+.serie button.fatta{box-shadow:0 0 12px rgba(139,61,255,.8)}
+.tabs button.on{box-shadow:0 0 16px rgba(139,61,255,.7)}
+.card:before{animation:bordo 4s ease-in-out infinite}
+#timer{animation:lampo 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
 .sub{margin-top:8px;font-size:17px;color:var(--m);letter-spacing:.16em}
 .tabs{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:10px 10px calc(env(safe-area-inset-bottom) + 10px);background:#0b0814;border-top:2px solid var(--r);z-index:5}
 .tabs button{flex:1;padding:12px 0 10px;border:0;background:var(--l);color:#c3c7cf;font:800 24px/1 "BSD",sans-serif;letter-spacing:.12em;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
@@ -66,6 +76,7 @@ svg text{font-family:"BSD","Arial Narrow",sans-serif;font-weight:700;letter-spac
 <button id="agg">Aggiornamento pronto: tocca per ricaricare</button>
 <header><h1>SCHEDA <b>2</b></h1><div class="sub" id="sub"></div></header>
 <main id="main"></main>
+<div id="ver" style="text-align:center;margin:6px 0 14px;font-size:14px;color:#6c5f8f;letter-spacing:.14em">VERSIONE 5 · 11 DIC</div>
 <nav class="tabs" id="tabs"></nav>
 <script>
 /* ===== DATI (si aggiornano dalle foto della lavagna) ===== */
