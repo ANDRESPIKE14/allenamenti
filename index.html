@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Allenamenti">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#111418">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Allenamenti</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#111418;color:#f2f4f7;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body{padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 84px)}
+header{padding:18px 18px 6px}
+h1{font-size:22px;margin:0 0 2px}
+.sub{font-size:13px;color:#8d96a3}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);background:#171b21;border-top:1px solid #262c35}
+.tabs button{flex:1;padding:14px 0;border:0;border-radius:12px;background:#222831;color:#c6ccd6;font-size:16px;font-weight:600}
+.tabs button.on{background:#f5a524;color:#111418}
+.card{margin:12px 14px;padding:14px;background:#1a1f26;border:1px solid #262c35;border-radius:16px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.nome{font-size:18px;font-weight:700;line-height:1.25}
+.kg{font-size:20px;font-weight:800;color:#f5a524;white-space:nowrap}
+.info{margin-top:4px;font-size:14px;color:#aab2be}
+.serie{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.serie button{width:52px;height:52px;border-radius:14px;border:2px solid #38414e;background:transparent;color:#c6ccd6;font-size:18px;font-weight:700}
+.serie button.fatta{background:#2ecc71;border-color:#2ecc71;color:#0d1a12}
+.card.ok{opacity:.6}
+.azioni{display:flex;gap:10px;margin:14px}
+.azioni button{flex:1;padding:12px;border-radius:12px;border:1px solid #38414e;background:#1a1f26;color:#e5e8ee;font-size:15px}
+#timer{position:fixed;right:14px;top:calc(env(safe-area-inset-top) + 12px);padding:8px 14px;border-radius:20px;background:#f5a524;color:#111418;font-weight:800;font-size:18px;display:none}
+.t{margin-top:10px}
+.t button{padding:8px 12px;border-radius:10px;border:1px solid #38414e;background:transparent;color:#aab2be;font-size:14px}
+</style>
+</head>
+<body>
+<div id="timer"></div>
+<header><h1>Scheda 2</h1><div class="sub" id="sub"></div></header>
+<main id="main"></main>
+<nav class="tabs" id="tabs"></nav>
+<script>
+var SCHEDA = [
+ {titolo:"Giorno 1", sub:"Spalle · tricipiti · petto", es:[
+  {n:"Lento avanti manubri", s:4, r:"8-10", kg:"19 kg ×2", rec:150},
+  {n:"Alzate laterali", s:4, r:"12-15", kg:"12,5 kg ×2", rec:75},
+  {n:"Panca piana manubri", s:3, r:"8-10", kg:"27,5 kg ×2", rec:120},
+  {n:"French press EZ", s:4, r:"10", kg:"30 kg", rec:90},
+  {n:"Push down", s:3, r:"12", kg:"25 kg", rec:75}
+ ]},
+ {titolo:"Giorno 2", sub:"Bicipiti · spalle post. · schiena · femorali", es:[
+  {n:"Curl EZ", s:4, r:"8-10", kg:"35 kg", rec:90},
+  {n:"Curl panca inclinata", s:3, r:"10-12", kg:"15 kg ×2", rec:75},
+  {n:"Alzate laterali", s:3, r:"15", kg:"12,5 kg ×2", rec:60},
+  {n:"Face pull", s:3, r:"15", kg:"10 kg", rec:60},
+  {n:"Rematore bilanciere", s:3, r:"10", kg:"45 kg", rec:120},
+  {n:"Stacchi rumeni", s:3, r:"10", kg:"20 kg", rec:120}
+ ]},
+ {titolo:"Giorno 3", sub:"Gambe · spalle · braccia", es:[
+  {n:"Squat", s:4, r:"10-12", kg:"50 kg", rec:150},
+  {n:"Affondi statici", s:3, r:"12", kg:"10 kg ×2", rec:90},
+  {n:"Arnold press", s:4, r:"10", kg:"10 kg ×2", rec:120},
+  {n:"Alzate inverse", s:3, r:"12-15", kg:"9 kg ×2", rec:60},
+  {n:"Dip alle parallele", s:3, r:"MAX", kg:"corpo libero", rec:90},
+  {n:"Hammer curl", s:3, r:"10", kg:"15 kg ×2", rec:75}
+ ]}
+];
+var KEY="allenamenti-spunte", stato={}, giorno=0, tId=null;
+try{stato=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){stato={}}
+try{giorno=parseInt(localStorage.getItem("allenamenti-giorno")||"0",10)||0}catch(e){}
+function salva(){try{localStorage.setItem(KEY,JSON.stringify(stato))}catch(e){}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function fmt(s){return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
+function timer(sec){
+  var d=document.getElementById("timer");clearInterval(tId);var f=sec;
+  d.style.display="block";d.textContent=fmt(f);
+  tId=setInterval(function(){f--;if(f<=0){clearInterval(tId);d.textContent="Via!";setTimeout(function(){d.style.display="none"},3000)}else d.textContent=fmt(f)},1000);
+}
+function disegna(){
+  var g=SCHEDA[giorno], m=document.getElementById("main");m.innerHTML="";
+  document.getElementById("sub").textContent=g.titolo+" · "+g.sub;
+  g.es.forEach(function(e,i){
+    var k=giorno+"-"+i, fatte=stato[k]||0;
+    var c=el("div","card"+(fatte>=e.s?" ok":""));
+    var top=el("div","top");top.appendChild(el("div","nome",e.n));top.appendChild(el("div","kg",e.kg));c.appendChild(top);
+    c.appendChild(el("div","info",e.s+" serie × "+e.r+" rip · recupero "+fmt(e.rec)));
+    var sr=el("div","serie");
+    for(var j=1;j<=e.s;j++){(function(j){
+      var b=el("button",j<=fatte?"fatta":"",j);
+      b.onclick=function(){stato[k]=(stato[k]===j)?j-1:j;salva();if(stato[k]===j)timer(e.rec);disegna()};
+      sr.appendChild(b)})(j)}
+    c.appendChild(sr);m.appendChild(c);
+  });
+  var a=el("div","azioni"),r=el("button","","Azzera spunte di questo giorno");
+  r.onclick=function(){g.es.forEach(function(e,i){delete stato[giorno+"-"+i]});salva();disegna()};
+  a.appendChild(r);m.appendChild(a);
+  var tb=document.getElementById("tabs");tb.innerHTML="";
+  SCHEDA.forEach(function(x,i){var b=el("button",i===giorno?"on":"",x.titolo);b.onclick=function(){giorno=i;try{localStorage.setItem("allenamenti-giorno",i)}catch(e){}window.scrollTo(0,0);disegna()};tb.appendChild(b)});
+}
+disegna();
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+</script>
+</body>
+</html>
