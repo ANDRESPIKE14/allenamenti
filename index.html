@@ -15,7 +15,7 @@
 @font-face{font-family:"BSD";font-weight:200;src:url(bsd-200.woff2) format("woff2")}
 @font-face{font-family:"BSD";font-weight:700;src:url(bsd-700.woff2) format("woff2")}
 @font-face{font-family:"BSD";font-weight:800;src:url(bsd-800.woff2) format("woff2")}
-:root{--r:#8b3dff;--b:#2f7bff;--bg:#07050d;--c:#110d1c;--l:#271e3d;--t:#f4f5f7;--m:#8d939e}
+:root{--r:#8b3dff;--b:#d9c7ff;--bg:#07050d;--c:#110d1c;--l:#271e3d;--t:#f4f5f7;--m:#8d939e}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--t);font-family:"BSD","Arial Narrow",Impact,sans-serif;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
 body{padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 92px)}
@@ -48,8 +48,8 @@ header:before{content:"";position:absolute;left:-60px;top:-90px;width:260px;heig
 .tabs button{flex:1;padding:12px 0 10px;border:0;background:var(--l);color:#c3c7cf;font:800 24px/1 "BSD",sans-serif;letter-spacing:.12em;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
 .tabs button.on{background:var(--r);color:#fff}
 .card{position:relative;margin:12px 14px;padding:14px 14px 14px 18px;background:var(--c);border:1px solid var(--l);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
-.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--b)}
-.card.ok:before{background:var(--r)}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--b);box-shadow:0 0 12px rgba(217,199,255,.6)}
+.card.ok:before{background:var(--r);box-shadow:0 0 12px rgba(139,61,255,.7)}
 .card.ok{opacity:.55}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .nome{font-size:27px;font-weight:800;line-height:1;letter-spacing:.05em}
@@ -77,7 +77,7 @@ svg text{font-family:"BSD","Arial Narrow",sans-serif;font-weight:700;letter-spac
 .comp li i{width:12px;height:12px;display:inline-block}
 .comp li span{margin-left:auto;color:var(--m)}
 #timer{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 10px);padding:8px 16px 6px;background:var(--r);color:#fff;font:800 34px/1 "BSD",sans-serif;letter-spacing:.1em;display:none;z-index:9;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
-#agg{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 8px);padding:12px;background:var(--b);color:#fff;font:800 22px/1 "BSD",sans-serif;text-align:center;letter-spacing:.1em;display:none;z-index:10;border:0;width:calc(100% - 24px)}
+#agg{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 8px);padding:12px;background:var(--r);color:#fff;font:800 22px/1 "BSD",sans-serif;text-align:center;letter-spacing:.1em;display:none;z-index:10;border:0;width:calc(100% - 24px)}
 </style>
 </head>
 <body>
@@ -85,7 +85,7 @@ svg text{font-family:"BSD","Arial Narrow",sans-serif;font-weight:700;letter-spac
 <button id="agg">Aggiornamento pronto: tocca per ricaricare</button>
 <header><div class="nube"><i></i><i></i><i></i><i></i></div><h1>SCHEDA <b>2</b></h1><div class="sub" id="sub"></div></header>
 <main id="main"></main>
-<div id="ver" style="text-align:center;margin:6px 0 14px;font-size:14px;color:#6c5f8f;letter-spacing:.14em">VERSIONE 6 · 11 DIC</div>
+<div id="ver" style="text-align:center;margin:6px 0 14px;font-size:14px;color:#6c5f8f;letter-spacing:.14em">VERSIONE 7 · 11 DIC</div>
 <nav class="tabs" id="tabs"></nav>
 <script>
 /* ===== DATI (si aggiornano dalle foto della lavagna) ===== */
@@ -97,7 +97,7 @@ var STORICO={ /* kg per mano/totale, come da Excel; null = non registrato */
  inverse:[9,9,9,null,9], hammer:[15,15,15,null,15]
 };
 var GRUPPI={ps:["Spalle · presse","#8b3dff"],sl:["Spalle · laterali","#b98cff"],sp:["Spalle · posteriori","#5a1fb8"],
- bi:["Bicipiti","#2f7bff"],tr:["Tricipiti","#5ee1ff"],pe:["Petto","#e8e9ec"],sc:["Schiena","#9aa0aa"],ga:["Gambe","#5b6270"]};
+ bi:["Bicipiti","#6a5cff"],tr:["Tricipiti","#5ee1ff"],pe:["Petto","#e8e9ec"],sc:["Schiena","#9aa0aa"],ga:["Gambe","#5b6270"]};
 var SCHEDA=[
  {titolo:"Giorno 1",sub:"Spalle · tricipiti · petto",es:[
   {n:"Lento avanti manubri",s:4,r:"8-10",kg:"19 kg ×2",v:19,g:"ps",rec:150},
