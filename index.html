@@ -114,11 +114,11 @@ function timer(sec){var d=document.getElementById("timer");clearInterval(tId);va
  tId=setInterval(function(){f--;if(f<=0){clearInterval(tId);d.textContent="VIA!";setTimeout(function(){d.style.display="none"},3000)}else d.textContent=fmt(f)},1000)}
 /* ===== GRAFICO CARICHI ===== */
 function serieGiorno(g){var out=[];SCHEDA[g].es.forEach(function(e){if(e.v==null)return;
- var h=e.k&&STORICO[e.k]?STORICO[e.k].slice():[null,null,null,null,null];h.push(e.v);out.push({n:e.n,p:h})});return out}
+ var h=e.k&&STORICO[e.k]?STORICO[e.k].slice():[];while(h.length<ETICHETTE.length-1)h.unshift(null);h.push(e.v);out.push({n:e.n,p:h})});return out}
 function graficoCarichi(g){
  var ser=serieGiorno(g),W=340,H=240,L=34,R=14,T=14,B=30,n=ETICHETTE.length,max=0;
  ser.forEach(function(s,i){s.c=COL[i%COL.length];s.p.forEach(function(v){if(v!=null&&v>max)max=v})});
- var top=Math.ceil(max/10)*10||10,svg=sv("svg",{viewBox:"0 0 "+W+" "+H,width:"100%"});
+ var top=Math.ceil(max/20)*20||20,svg=sv("svg",{viewBox:"0 0 "+W+" "+H,width:"100%"});
  function X(i){return n>1?L+i*(W-L-R)/(n-1):(L+W-R)/2}function Y(v){return T+(H-T-B)*(1-v/top)}
  for(var t=0;t<=4;t++){var v=top*t/4;svg.appendChild(sv("line",{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:"#271e3d","stroke-width":1}));
   svg.appendChild(sv("text",{x:L-6,y:Y(v)+4,"text-anchor":"end",fill:"#8d939e","font-size":12},Math.round(v)))}
