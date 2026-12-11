@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Allenamenti">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0a0a0c">
+<meta name="theme-color" content="#07050d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Allenamenti</title>
@@ -15,16 +15,17 @@
 @font-face{font-family:"BSD";font-weight:200;src:url(bsd-200.woff2) format("woff2")}
 @font-face{font-family:"BSD";font-weight:700;src:url(bsd-700.woff2) format("woff2")}
 @font-face{font-family:"BSD";font-weight:800;src:url(bsd-800.woff2) format("woff2")}
-:root{--r:#ff2f2f;--b:#006fdb;--bg:#0a0a0c;--c:#15161a;--l:#272a31;--t:#f4f5f7;--m:#8d939e}
+:root{--r:#8b3dff;--b:#2f7bff;--bg:#07050d;--c:#110d1c;--l:#271e3d;--t:#f4f5f7;--m:#8d939e}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--t);font-family:"BSD","Arial Narrow",Impact,sans-serif;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
 body{padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 92px)}
-header{position:relative;padding:20px 18px 16px;background:linear-gradient(115deg,#0a0a0c 55%,#2a0508 100%);border-bottom:3px solid var(--r)}
-header:after{content:"";position:absolute;right:0;top:0;bottom:0;width:90px;background:repeating-linear-gradient(115deg,transparent 0 10px,rgba(255,47,47,.18) 10px 14px)}
+header{position:relative;overflow:hidden;padding:20px 18px 16px;background:linear-gradient(115deg,#07050d 50%,#24095a 100%);border-bottom:3px solid var(--r)}
+header:after{content:"";position:absolute;right:0;top:0;bottom:0;width:90px;background:repeating-linear-gradient(115deg,transparent 0 10px,rgba(139,61,255,.28) 10px 14px)}
 h1{margin:0;font-weight:200;font-size:64px;line-height:.9;letter-spacing:.12em}
-h1 b{font-weight:800;color:var(--r)}
+h1 b{font-weight:800;color:#a066ff;text-shadow:0 0 18px rgba(139,61,255,.9)}
+header:before{content:"呪";position:absolute;right:12px;top:-14px;font:900 120px/1 serif;color:rgba(160,102,255,.16);pointer-events:none}
 .sub{margin-top:8px;font-size:17px;color:var(--m);letter-spacing:.16em}
-.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:10px 10px calc(env(safe-area-inset-bottom) + 10px);background:#0d0d10;border-top:2px solid var(--r);z-index:5}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:10px 10px calc(env(safe-area-inset-bottom) + 10px);background:#0b0814;border-top:2px solid var(--r);z-index:5}
 .tabs button{flex:1;padding:12px 0 10px;border:0;background:var(--l);color:#c3c7cf;font:800 24px/1 "BSD",sans-serif;letter-spacing:.12em;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
 .tabs button.on{background:var(--r);color:#fff}
 .card{position:relative;margin:12px 14px;padding:14px 14px 14px 18px;background:var(--c);border:1px solid var(--l);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
@@ -36,18 +37,18 @@ h1 b{font-weight:800;color:var(--r)}
 .kg{font-size:30px;font-weight:800;color:var(--r);white-space:nowrap;line-height:1}
 .info{margin-top:6px;font-size:18px;color:var(--m);letter-spacing:.1em}
 .serie{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.serie button{width:56px;height:56px;border:2px solid #3a3f49;border-radius:0;background:transparent;color:#cfd3da;font:800 28px/1 "BSD",sans-serif;transform:skewX(-10deg)}
+.serie button{width:56px;height:56px;border:2px solid #3b2f5c;border-radius:0;background:transparent;color:#cfd3da;font:800 28px/1 "BSD",sans-serif;transform:skewX(-10deg)}
 .serie button span{display:inline-block;transform:skewX(10deg)}
 .serie button.fatta{background:var(--r);border-color:var(--r);color:#fff}
 .wide{display:block;width:calc(100% - 28px);margin:14px;padding:16px 0 13px;border:2px solid var(--r);background:transparent;color:#fff;font:800 26px/1 "BSD",sans-serif;letter-spacing:.16em;text-transform:uppercase}
 .wide.pieno{background:var(--r)}
-.wide.grigio{border-color:#3a3f49;color:#c3c7cf;font-size:20px;padding:12px 0 10px}
+.wide.grigio{border-color:#3b2f5c;color:#c3c7cf;font-size:20px;padding:12px 0 10px}
 .pan{margin:0 14px 10px;padding:14px;background:var(--c);border:1px solid var(--l)}
 .pan h2{margin:0 0 10px;font-size:26px;font-weight:800;letter-spacing:.1em}
 .pan h2 i{font-style:normal;color:var(--r)}
 .pan p{margin:8px 0 0;font-size:15px;color:var(--m);letter-spacing:.06em;line-height:1.2}
 .leg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.leg button{display:flex;align-items:center;gap:6px;padding:7px 10px 5px;border:1px solid #3a3f49;background:transparent;color:#e3e5ea;font:700 17px/1 "BSD",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.leg button{display:flex;align-items:center;gap:6px;padding:7px 10px 5px;border:1px solid #3b2f5c;background:transparent;color:#e3e5ea;font:700 17px/1 "BSD",sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .leg button.off{opacity:.3}
 .leg i{display:inline-block;width:12px;height:12px;border-radius:50%}
 svg text{font-family:"BSD","Arial Narrow",sans-serif;font-weight:700;letter-spacing:.04em}
@@ -75,8 +76,8 @@ var STORICO={ /* kg per mano/totale, come da Excel; null = non registrato */
  rematore:[45,55,20,null,20], affondi:[10,11,11,null,11], arnold:[9,9,13,null,9],
  inverse:[9,9,9,null,9], hammer:[15,15,15,null,15]
 };
-var GRUPPI={ps:["Spalle · presse","#ff2f2f"],sl:["Spalle · laterali","#ff6a5c"],sp:["Spalle · posteriori","#b3001b"],
- bi:["Bicipiti","#006fdb"],tr:["Tricipiti","#4aa3ff"],pe:["Petto","#e8e9ec"],sc:["Schiena","#9aa0aa"],ga:["Gambe","#5b6270"]};
+var GRUPPI={ps:["Spalle · presse","#8b3dff"],sl:["Spalle · laterali","#b98cff"],sp:["Spalle · posteriori","#5a1fb8"],
+ bi:["Bicipiti","#2f7bff"],tr:["Tricipiti","#5ee1ff"],pe:["Petto","#e8e9ec"],sc:["Schiena","#9aa0aa"],ga:["Gambe","#5b6270"]};
 var SCHEDA=[
  {titolo:"Giorno 1",sub:"Spalle · tricipiti · petto",es:[
   {n:"Lento avanti manubri",s:4,r:"8-10",kg:"19 kg ×2",v:19,g:"ps",rec:150},
@@ -99,7 +100,7 @@ var SCHEDA=[
   {n:"Dip alle parallele",s:3,r:"MAX",kg:"corpo libero",g:"tr",rec:90},
   {n:"Hammer curl",s:3,r:"10",kg:"15 kg ×2",v:15,g:"bi",k:"hammer",rec:75}]}
 ];
-var COL=["#ff2f2f","#4aa3ff","#f4f5f7","#ffb020","#2ee6c8","#c77dff"];
+var COL=["#a066ff","#5ee1ff","#f4f5f7","#ffc83d","#2ee6a8","#ff5fa2"];
 /* ===== STATO ===== */
 var KEY="allenamenti-spunte",stato={},giorno=0,tId=null,aperti={},spenti={};
 try{stato=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){stato={}}
@@ -118,11 +119,11 @@ function graficoCarichi(g){
  var ser=serieGiorno(g),W=340,H=240,L=34,R=14,T=14,B=30,n=ETICHETTE.length,max=0;
  ser.forEach(function(s,i){s.c=COL[i%COL.length];s.p.forEach(function(v){if(v!=null&&v>max)max=v})});
  var top=Math.ceil(max/10)*10||10,svg=sv("svg",{viewBox:"0 0 "+W+" "+H,width:"100%"});
- function X(i){return L+i*(W-L-R)/(n-1)}function Y(v){return T+(H-T-B)*(1-v/top)}
- for(var t=0;t<=4;t++){var v=top*t/4;svg.appendChild(sv("line",{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:"#272a31","stroke-width":1}));
+ function X(i){return n>1?L+i*(W-L-R)/(n-1):(L+W-R)/2}function Y(v){return T+(H-T-B)*(1-v/top)}
+ for(var t=0;t<=4;t++){var v=top*t/4;svg.appendChild(sv("line",{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:"#271e3d","stroke-width":1}));
   svg.appendChild(sv("text",{x:L-6,y:Y(v)+4,"text-anchor":"end",fill:"#8d939e","font-size":12},Math.round(v)))}
- ETICHETTE.forEach(function(l,i){svg.appendChild(sv("text",{x:X(i),y:H-10,"text-anchor":"middle",fill:i===n-1?"#ff2f2f":"#8d939e","font-size":12},l))});
- svg.appendChild(sv("line",{x1:(X(n-2)+X(n-1))/2,x2:(X(n-2)+X(n-1))/2,y1:T,y2:H-B,stroke:"#ff2f2f","stroke-dasharray":"3 4","stroke-width":1}));
+ ETICHETTE.forEach(function(l,i){svg.appendChild(sv("text",{x:X(i),y:H-10,"text-anchor":"middle",fill:i===n-1?"#8b3dff":"#8d939e","font-size":12},l))});
+ if(n>1)svg.appendChild(sv("line",{x1:(X(n-2)+X(n-1))/2,x2:(X(n-2)+X(n-1))/2,y1:T,y2:H-B,stroke:"#8b3dff","stroke-dasharray":"3 4","stroke-width":1}));
  ser.forEach(function(s,si){if(spenti[g+"-"+si])return;var pts=[],last=null;
   s.p.forEach(function(v,i){if(v==null)return;pts.push([X(i),Y(v),v,i])});
   if(pts.length>1)svg.appendChild(sv("polyline",{points:pts.map(function(q){return q[0]+","+q[1]}).join(" "),fill:"none",stroke:s.c,"stroke-width":3,"stroke-linejoin":"round"}));
@@ -160,7 +161,7 @@ function disegna(){
   var p=el("div","pan"),h=el("h2");h.innerHTML="Carichi · <i>"+g.titolo+"</i>";p.appendChild(h);
   var box=el("div");p.appendChild(box);
   var rid=function(){box.innerHTML="";box.appendChild(graficoCarichi(giorno));box.appendChild(legenda(giorno,rid))};rid();
-  p.appendChild(el("p","","Kg per mano o totali, come scritti sulla lavagna. Da S 2/3 a S 8 = storico Scheda 1; 11 dic = carichi attuali Scheda 2. Esercizi nuovi: un solo punto."));
+  p.appendChild(el("p","","Kg per mano o totali, come scritti sulla lavagna. L'ultimo punto = carichi attuali, i precedenti = storico. Esercizi nuovi: un solo punto."));
   m.appendChild(p);
   var q=el("div","pan"),h2=el("h2");h2.innerHTML="Composizione · <i>tutta la scheda</i>";q.appendChild(h2);q.appendChild(composizione());
   q.appendChild(el("p","","Serie settimanali per gruppo muscolare, sui 3 giorni insieme."));m.appendChild(q)}
