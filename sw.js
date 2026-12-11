@@ -1,4 +1,4 @@
-var V="allenamenti-v5";
+var V="allenamenti-v6";
 var FILE=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./bsd-200.woff2","./bsd-700.woff2","./bsd-800.woff2"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(V).then(function(c){
   return Promise.all(FILE.map(function(u){return fetch(new Request(u,{cache:"reload"})).then(function(r){if(!r.ok)throw new Error(u);return c.put(u,r)})}))
