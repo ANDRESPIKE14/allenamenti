@@ -52,13 +52,20 @@ header:before{content:"";position:absolute;left:-60px;top:-90px;width:260px;heig
 @keyframes z2{from{transform:translate(0,0) rotate(0) scale(1.1)}to{transform:translate(-20vmax,-10vmax) rotate(-30deg) scale(.9)}}
 @keyframes z3{from{transform:translate(0,0) scale(.9)}to{transform:translate(14vmax,-16vmax) scale(1.25)}}
 @keyframes z4{from{transform:translate(0,0) rotate(0) scale(1)}to{transform:translate(-14vmax,16vmax) rotate(-20deg) scale(1.3)}}
+#rec .fumo{position:absolute;inset:-30%;background-size:900px 900px;mix-blend-mode:screen;will-change:transform}
+#rec .fumo.a{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='f' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0045 0.0065' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.62 0 0 0 0 0.34 0 0 0 0 1.0 0 0 0 2.4 -0.85'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23f)'/%3E%3C/svg%3E");opacity:.5;animation:fa 70s linear infinite}
+#rec .fumo.b{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='f' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.004' numOctaves='4' seed='21' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.45 0 0 0 0 1.0 0 0 0 2.4 -0.85'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23f)'/%3E%3C/svg%3E");opacity:.34;background-size:1300px 1300px;animation:fb 95s linear infinite reverse}
+@keyframes fa{from{transform:rotate(0) scale(1.15)}to{transform:rotate(360deg) scale(1.15)}}
+@keyframes fb{from{transform:rotate(0) scale(1.3)}to{transform:rotate(360deg) scale(1.3)}}
+#rec .andro{position:absolute;left:50%;top:44%;width:150vmax;height:46vmax;margin:-23vmax 0 0 -75vmax;border-radius:50%;transform:rotate(-28deg);background:radial-gradient(ellipse at center,rgba(255,235,255,.55) 0,rgba(210,150,255,.42) 8%,rgba(140,70,255,.28) 26%,rgba(90,40,200,.12) 52%,transparent 72%);mix-blend-mode:screen;animation:an 26s ease-in-out infinite alternate}
+@keyframes an{from{transform:rotate(-28deg) scale(1)}to{transform:rotate(-20deg) scale(1.14)}}
 #rec .st{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.95;transform:scale(1.4)}}
-#rec-nome{position:relative;z-index:2;font:700 26px/1 "BSD",sans-serif;letter-spacing:.2em;color:#d9c7ff;text-transform:uppercase;margin-bottom:0;text-align:center;padding:0 16px}
-#rec-num{position:relative;z-index:2;font-family:"BSD",sans-serif;font-weight:800;line-height:.9;color:#fff;transform:scaleY(1.55);transform-origin:center;text-shadow:0 0 28px rgba(190,150,255,.95),0 0 80px rgba(139,61,255,.9);letter-spacing:.01em;margin:6vh 0}
+#rec-nome{position:relative;z-index:2;font:700 26px/1.2 "BSD",sans-serif;letter-spacing:.2em;color:#d9c7ff;text-transform:uppercase;margin-bottom:0;text-align:center;padding:0 16px}
+#rec-num{position:relative;z-index:2;font-family:"BSD",sans-serif;font-weight:800;line-height:.9;color:#fff;transform:scaleY(1.55);transform-origin:center;text-shadow:0 0 28px rgba(190,150,255,.95),0 0 80px rgba(139,61,255,.9);letter-spacing:.01em;margin:13vh 0 12vh}
 #rec-num.fin{animation:pop .5s ease-in-out infinite alternate}
 @keyframes pop{from{transform:scaleY(1.55) scale(1)}to{transform:scaleY(1.55) scale(1.06)}}
-#rec-lbl{position:relative;z-index:2;font:200 30px/1 "BSD",sans-serif;letter-spacing:.5em;color:#d9c7ff;padding-left:.5em}
+#rec-lbl{position:relative;z-index:2;font:700 28px/1 "BSD",sans-serif;letter-spacing:.5em;color:#e8dcff;padding-left:.5em}
 #rec-btn{position:absolute;z-index:2;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 26px);display:flex;gap:10px;padding:0 18px}
 #rec-btn button{flex:1;padding:16px 0 13px;border:2px solid rgba(217,199,255,.7);background:rgba(7,5,13,.35);color:#fff;font:800 24px/1 "BSD",sans-serif;letter-spacing:.16em;text-transform:uppercase}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
@@ -99,11 +106,11 @@ svg text{font-family:"BSD","Arial Narrow",sans-serif;font-weight:700;letter-spac
 </style>
 </head>
 <body>
-<div id="rec"><div class="neb"><i></i><i></i><i></i><i></i></div><div id="rec-nome"></div><div id="rec-num"></div><div id="rec-lbl">SECONDI</div><div id="rec-btn"><button id="rec-piu">+15 s</button><button id="rec-salta">Salta</button></div></div>
+<div id="rec"><div class="neb"><i></i><i></i><i></i><i></i></div><div class="andro"></div><div class="fumo a"></div><div class="fumo b"></div><div id="rec-nome"></div><div id="rec-num"></div><div id="rec-lbl">SECONDI</div><div id="rec-btn"><button id="rec-piu">+15 s</button><button id="rec-salta">Salta</button></div></div>
 <button id="agg">Aggiornamento pronto: tocca per ricaricare</button>
 <header><div class="nube"><i></i><i></i><i></i><i></i></div><h1>SCHEDA <b>2</b></h1><div class="sub" id="sub"></div></header>
 <main id="main"></main>
-<div id="ver" style="text-align:center;margin:6px 0 14px;font-size:14px;color:#6c5f8f;letter-spacing:.14em">VERSIONE 8 · 16 DIC</div>
+<div id="ver" style="text-align:center;margin:6px 0 14px;font-size:14px;color:#6c5f8f;letter-spacing:.14em">VERSIONE 9 · 16 DIC</div>
 <nav class="tabs" id="tabs"></nav>
 <script>
 /* ===== DATI (si aggiornano dalle foto della lavagna) ===== */
@@ -121,8 +128,8 @@ var SCHEDA=[
   {n:"Lento avanti manubri",s:4,r:"8-10",kg:"19 kg ×2",v:19,g:"ps",rec:150},
   {n:"Alzate laterali",s:4,r:"12-15",kg:"12,5 kg ×2",v:12.5,g:"sl",k:"alzate",rec:75},
   {n:"Panca piana manubri",s:3,r:"8-10",kg:"27,5 kg ×2",v:27.5,g:"pe",rec:120},
-  {n:"Push down corda",s:4,r:"10-12",kg:"20 kg",v:20,g:"tr",rec:90},
-  {n:"Push down sbarra",s:3,r:"12",kg:"20 kg",v:20,g:"tr",k:"pushdown",rec:75}]},
+  {n:"Estensione sopra la testa corda",s:3,r:"12",kg:"15 kg",v:15,g:"tr",rec:75},
+  {n:"Push down corda",s:4,r:"10-12",kg:"20 kg",v:20,g:"tr",rec:90}]},
  {titolo:"Giorno 2",sub:"Bicipiti · spalle post. · schiena · femorali",es:[
   {n:"Curl EZ",s:4,r:"8-10",kg:"35 kg",v:35,g:"bi",k:"curlez",rec:90},
   {n:"Curl panca inclinata",s:3,r:"10-12",kg:"15 kg ×2",v:15,g:"bi",k:"curlpanca",rec:75},
@@ -155,7 +162,7 @@ function ding(){try{if(!AC)return;var t=AC.currentTime+0.02;
   g.gain.setValueAtTime(0.0001,t+n[1]);g.gain.exponentialRampToValueAtTime(.55,t+n[1]+.02);g.gain.exponentialRampToValueAtTime(.0001,t+n[1]+.75);
   o.connect(g);g.connect(AC.destination);o.start(t+n[1]);o.stop(t+n[1]+.8)})}catch(e){}}
 function stelle(){var r=document.getElementById("rec");if(r.querySelector(".st"))return;
- for(var i=0;i<46;i++){var x=document.createElement("span");x.className="st";x.style.left=(Math.random()*100)+"%";x.style.top=(Math.random()*100)+"%";
+ for(var i=0;i<14;i++){var x=document.createElement("span");x.className="st";x.style.left=(Math.random()*100)+"%";x.style.top=(Math.random()*100)+"%";
   x.style.animationDelay=(Math.random()*3)+"s";x.style.animationDuration=(2+Math.random()*3)+"s";var z=Math.random()<.2?3:2;x.style.width=x.style.height=z+"px";r.appendChild(x)}}
 function schermoAcceso(on){try{if(on){if(navigator.wakeLock&&!wl)navigator.wakeLock.request("screen").then(function(l){wl=l;l.addEventListener("release",function(){wl=null})}).catch(function(){})}
  else if(wl){wl.release();wl=null}}catch(e){}}
