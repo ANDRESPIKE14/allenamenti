@@ -41,7 +41,26 @@ header:before{content:"";position:absolute;left:-60px;top:-90px;width:260px;heig
 .serie button.fatta{box-shadow:0 0 12px rgba(139,61,255,.8)}
 .tabs button.on{box-shadow:0 0 16px rgba(139,61,255,.7)}
 .card:before{animation:bordo 4s ease-in-out infinite}
-#timer{animation:lampo 1.4s ease-in-out infinite}
+#rec{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#2a0b66 0%,#12052e 55%,#07050d 100%);opacity:0;transition:opacity .35s}
+#rec.on{opacity:1}
+#rec .neb i{position:absolute;border-radius:50%;will-change:transform,opacity}
+#rec .neb i:nth-child(1){width:120vmax;height:90vmax;left:-45vmax;top:-30vmax;background:radial-gradient(closest-side,rgba(150,60,255,.55),rgba(90,20,200,.22) 55%,transparent);animation:z1 19s ease-in-out infinite alternate}
+#rec .neb i:nth-child(2){width:100vmax;height:80vmax;right:-40vmax;bottom:-25vmax;background:radial-gradient(closest-side,rgba(60,80,255,.45),rgba(70,30,210,.2) 55%,transparent);animation:z2 23s ease-in-out infinite alternate}
+#rec .neb i:nth-child(3){width:80vmax;height:60vmax;left:-10vmax;bottom:-30vmax;background:radial-gradient(closest-side,rgba(230,90,255,.4),rgba(160,50,230,.16) 55%,transparent);animation:z3 17s ease-in-out infinite alternate}
+#rec .neb i:nth-child(4){width:70vmax;height:50vmax;right:-20vmax;top:-18vmax;background:radial-gradient(closest-side,rgba(190,150,255,.38),rgba(130,90,255,.14) 55%,transparent);animation:z4 14s ease-in-out infinite alternate}
+@keyframes z1{from{transform:translate(0,0) rotate(0) scale(1)}to{transform:translate(18vmax,12vmax) rotate(25deg) scale(1.2)}}
+@keyframes z2{from{transform:translate(0,0) rotate(0) scale(1.1)}to{transform:translate(-20vmax,-10vmax) rotate(-30deg) scale(.9)}}
+@keyframes z3{from{transform:translate(0,0) scale(.9)}to{transform:translate(14vmax,-16vmax) scale(1.25)}}
+@keyframes z4{from{transform:translate(0,0) rotate(0) scale(1)}to{transform:translate(-14vmax,16vmax) rotate(-20deg) scale(1.3)}}
+#rec .st{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.95;transform:scale(1.4)}}
+#rec-nome{position:relative;z-index:2;font:700 26px/1 "BSD",sans-serif;letter-spacing:.2em;color:#d9c7ff;text-transform:uppercase;margin-bottom:0;text-align:center;padding:0 16px}
+#rec-num{position:relative;z-index:2;font-family:"BSD",sans-serif;font-weight:800;line-height:.9;color:#fff;transform:scaleY(1.55);transform-origin:center;text-shadow:0 0 28px rgba(190,150,255,.95),0 0 80px rgba(139,61,255,.9);letter-spacing:.01em;margin:6vh 0}
+#rec-num.fin{animation:pop .5s ease-in-out infinite alternate}
+@keyframes pop{from{transform:scaleY(1.55) scale(1)}to{transform:scaleY(1.55) scale(1.06)}}
+#rec-lbl{position:relative;z-index:2;font:200 30px/1 "BSD",sans-serif;letter-spacing:.5em;color:#d9c7ff;padding-left:.5em}
+#rec-btn{position:absolute;z-index:2;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 26px);display:flex;gap:10px;padding:0 18px}
+#rec-btn button{flex:1;padding:16px 0 13px;border:2px solid rgba(217,199,255,.7);background:rgba(7,5,13,.35);color:#fff;font:800 24px/1 "BSD",sans-serif;letter-spacing:.16em;text-transform:uppercase}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
 .sub{margin-top:8px;font-size:17px;color:var(--m);letter-spacing:.16em}
 .tabs{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:10px 10px calc(env(safe-area-inset-bottom) + 10px);background:#0b0814;border-top:2px solid var(--r);z-index:5}
@@ -76,20 +95,19 @@ svg text{font-family:"BSD","Arial Narrow",sans-serif;font-weight:700;letter-spac
 .comp li{display:flex;align-items:center;gap:8px;font-size:19px;padding:3px 0}
 .comp li i{width:12px;height:12px;display:inline-block}
 .comp li span{margin-left:auto;color:var(--m)}
-#timer{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 10px);padding:8px 16px 6px;background:var(--r);color:#fff;font:800 34px/1 "BSD",sans-serif;letter-spacing:.1em;display:none;z-index:9;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
 #agg{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 8px);padding:12px;background:var(--r);color:#fff;font:800 22px/1 "BSD",sans-serif;text-align:center;letter-spacing:.1em;display:none;z-index:10;border:0;width:calc(100% - 24px)}
 </style>
 </head>
 <body>
-<div id="timer"></div>
+<div id="rec"><div class="neb"><i></i><i></i><i></i><i></i></div><div id="rec-nome"></div><div id="rec-num"></div><div id="rec-lbl">SECONDI</div><div id="rec-btn"><button id="rec-piu">+15 s</button><button id="rec-salta">Salta</button></div></div>
 <button id="agg">Aggiornamento pronto: tocca per ricaricare</button>
 <header><div class="nube"><i></i><i></i><i></i><i></i></div><h1>SCHEDA <b>2</b></h1><div class="sub" id="sub"></div></header>
 <main id="main"></main>
-<div id="ver" style="text-align:center;margin:6px 0 14px;font-size:14px;color:#6c5f8f;letter-spacing:.14em">VERSIONE 7 · 11 DIC</div>
+<div id="ver" style="text-align:center;margin:6px 0 14px;font-size:14px;color:#6c5f8f;letter-spacing:.14em">VERSIONE 8 · 16 DIC</div>
 <nav class="tabs" id="tabs"></nav>
 <script>
 /* ===== DATI (si aggiornano dalle foto della lavagna) ===== */
-var ETICHETTE=["S 2/3","S 3/4","S 5/6","S 7","S 8","11 DIC"];  /* storico Scheda 1 + punto attuale */
+var ETICHETTE=["S 2/3","S 3/4","S 5/6","S 7","S 8","ATTUALE"];  /* storico Scheda 1 + punto attuale */
 var STORICO={ /* kg per mano/totale, come da Excel; null = non registrato */
  alzate:[9,9,11,12,12], french:[30,30,35,35,35], pushdown:[25,20,30,25,25],
  curlez:[35,35,30,null,30], curlpanca:[15,15,13,null,15], facepull:[10,10,15,15,15],
@@ -103,8 +121,8 @@ var SCHEDA=[
   {n:"Lento avanti manubri",s:4,r:"8-10",kg:"19 kg ×2",v:19,g:"ps",rec:150},
   {n:"Alzate laterali",s:4,r:"12-15",kg:"12,5 kg ×2",v:12.5,g:"sl",k:"alzate",rec:75},
   {n:"Panca piana manubri",s:3,r:"8-10",kg:"27,5 kg ×2",v:27.5,g:"pe",rec:120},
-  {n:"French press EZ",s:4,r:"10",kg:"30 kg",v:30,g:"tr",k:"french",rec:90},
-  {n:"Push down",s:3,r:"12",kg:"25 kg",v:25,g:"tr",k:"pushdown",rec:75}]},
+  {n:"Push down corda",s:4,r:"10-12",kg:"20 kg",v:20,g:"tr",rec:90},
+  {n:"Push down sbarra",s:3,r:"12",kg:"20 kg",v:20,g:"tr",k:"pushdown",rec:75}]},
  {titolo:"Giorno 2",sub:"Bicipiti · spalle post. · schiena · femorali",es:[
   {n:"Curl EZ",s:4,r:"8-10",kg:"35 kg",v:35,g:"bi",k:"curlez",rec:90},
   {n:"Curl panca inclinata",s:3,r:"10-12",kg:"15 kg ×2",v:15,g:"bi",k:"curlpanca",rec:75},
@@ -130,8 +148,29 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
 function fmt(s){return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
 var NS="http://www.w3.org/2000/svg";
 function sv(t,a,x){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e}
-function timer(sec){var d=document.getElementById("timer");clearInterval(tId);var f=sec;d.style.display="block";d.textContent=fmt(f);
- tId=setInterval(function(){f--;if(f<=0){clearInterval(tId);d.textContent="VIA!";setTimeout(function(){d.style.display="none"},3000)}else d.textContent=fmt(f)},1000)}
+var AC=null,fineRec=0,recT=null,wl=null,recOn=false;
+function sbloccaSuono(){try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C()}if(AC&&AC.state!=="running")AC.resume()}catch(e){}}
+function ding(){try{if(!AC)return;var t=AC.currentTime+0.02;
+ [[880,0],[1320,.2],[1760,.4]].forEach(function(n){var o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=n[0];
+  g.gain.setValueAtTime(0.0001,t+n[1]);g.gain.exponentialRampToValueAtTime(.55,t+n[1]+.02);g.gain.exponentialRampToValueAtTime(.0001,t+n[1]+.75);
+  o.connect(g);g.connect(AC.destination);o.start(t+n[1]);o.stop(t+n[1]+.8)})}catch(e){}}
+function stelle(){var r=document.getElementById("rec");if(r.querySelector(".st"))return;
+ for(var i=0;i<46;i++){var x=document.createElement("span");x.className="st";x.style.left=(Math.random()*100)+"%";x.style.top=(Math.random()*100)+"%";
+  x.style.animationDelay=(Math.random()*3)+"s";x.style.animationDuration=(2+Math.random()*3)+"s";var z=Math.random()<.2?3:2;x.style.width=x.style.height=z+"px";r.appendChild(x)}}
+function schermoAcceso(on){try{if(on){if(navigator.wakeLock&&!wl)navigator.wakeLock.request("screen").then(function(l){wl=l;l.addEventListener("release",function(){wl=null})}).catch(function(){})}
+ else if(wl){wl.release();wl=null}}catch(e){}}
+function numRec(sec){var n=document.getElementById("rec-num"),t=String(Math.max(0,sec));
+ var fs=Math.min(window.innerWidth*0.92/(t.length*0.44),window.innerHeight*0.34);n.style.fontSize=fs+"px";n.textContent=t;n.className=sec<=3?"fin":""}
+function chiudiRec(suona){clearInterval(recT);recOn=false;schermoAcceso(false);var r=document.getElementById("rec");r.className="";
+ if(suona)ding();setTimeout(function(){if(!recOn)r.style.display="none"},380)}
+function tickRec(){var s=Math.ceil((fineRec-Date.now())/1000);
+ if(s<=0){var tardi=Date.now()-fineRec>4000;chiudiRec(!tardi);return}numRec(s)}
+function timer(sec,nome){var r=document.getElementById("rec");stelle();clearInterval(recT);recOn=true;fineRec=Date.now()+sec*1000;
+ document.getElementById("rec-nome").textContent=nome||"Recupero";r.style.display="flex";numRec(sec);requestAnimationFrame(function(){r.className="on"});
+ schermoAcceso(true);recT=setInterval(tickRec,200)}
+document.addEventListener("visibilitychange",function(){if(recOn){if(!document.hidden){schermoAcceso(true);tickRec()}}});
+document.getElementById("rec-salta").onclick=function(){chiudiRec(false)};
+document.getElementById("rec-piu").onclick=function(){fineRec+=15000;tickRec()};
 /* ===== GRAFICO CARICHI ===== */
 function serieGiorno(g){var out=[];SCHEDA[g].es.forEach(function(e){if(e.v==null)return;
  var h=e.k&&STORICO[e.k]?STORICO[e.k].slice():[];while(h.length<ETICHETTE.length-1)h.unshift(null);h.push(e.v);out.push({n:e.n,p:h})});return out}
@@ -171,7 +210,7 @@ function disegna(){
   var c=el("div","card"+(fatte>=e.s?" ok":""));var top=el("div","top");top.appendChild(el("div","nome",e.n));top.appendChild(el("div","kg",e.kg));c.appendChild(top);
   c.appendChild(el("div","info",e.s+" serie × "+e.r+" rip · rec "+fmt(e.rec)));
   var sr=el("div","serie");for(var j=1;j<=e.s;j++){(function(j){var b=el("button",j<=fatte?"fatta":"");b.appendChild(el("span","",j));
-   b.onclick=function(){stato[k]=(stato[k]===j)?j-1:j;salva();if(stato[k]===j)timer(e.rec);disegna()};sr.appendChild(b)})(j)}
+   b.onclick=function(){stato[k]=(stato[k]===j)?j-1:j;salva();sbloccaSuono();if(stato[k]===j)timer(e.rec,e.n);disegna()};sr.appendChild(b)})(j)}
   c.appendChild(sr);m.appendChild(c)});
  var r=el("button","wide grigio","Azzera spunte di questo giorno");
  r.onclick=function(){g.es.forEach(function(e,i){delete stato[giorno+"-"+i]});salva();disegna()};m.appendChild(r);
